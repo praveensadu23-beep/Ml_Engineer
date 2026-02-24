@@ -1,0 +1,339 @@
+Good. Clean. Structured. No emojis. No noise. Copy-paste ready for `.txt`.
+
+---
+
+PHASE 0 – LINUX COMMAND NOTES
+Engineering Foundation
+
+========================================
+
+1. NAVIGATION & DIRECTORY MANAGEMENT
+   ========================================
+
+pwd
+Print current working directory
+-Example:
+pwd
+
+ls
+List directory contents
+Common flags:
+ls -l      Long format (permissions, owner, size)
+ls -a      Show hidden files
+ls -la     Combined
+Example:
+ls -la
+
+cd
+Change directory
+Examples:
+cd folder
+cd ..
+cd ~
+cd -
+
+mkdir
+Create directory
+Flag:
+-p    Create parent directories if not exist
+Examples:
+mkdir project
+mkdir -p parent/child/grandchild
+
+rmdir
+Remove empty directory
+Example:
+rmdir folder
+
+---
+
+========================================
+2. FILE CREATION & VIEWING
+==========================
+
+touch
+Create empty file or update timestamp
+Example:
+touch file.txt
+
+echo
+Print text to terminal or file
+Examples:
+echo "Hello"
+echo "Hello" > file.txt
+echo "World" >> file.txt   (append)
+
+cat
+Display file content
+Examples:
+cat file.txt
+cat file1 file2
+
+head
+Show first lines of file
+Example:
+head -n 20 file.txt
+
+tail
+Show last lines of file
+Examples:
+tail -n 50 file.txt
+tail -f logs.txt
+
+vi
+Open file in Vim editor
+Example:
+vi file.txt
+Modes:
+i      Insert mode
+Esc    Exit insert
+:wq    Save and quit
+:q!    Quit without saving
+
+---
+
+========================================
+3. FILE MANIPULATION
+====================
+
+cp
+Copy files/directories
+Flag:
+-R    Recursive (for folders)
+Examples:
+cp file1.txt file2.txt
+cp -R folder1 folder2
+
+mv
+Move or rename files
+Examples:
+mv old.txt new.txt
+mv file.txt /home/user/
+
+rm
+Remove files/directories
+Examples:
+rm file.txt
+rm -r folder
+rm -rf folder   (force delete, dangerous)
+
+---
+
+========================================
+4. PERMISSIONS & OWNERSHIP
+==========================
+
+chmod
+Change file permissions
+Examples:
+chmod 755 script.sh
+chmod +x script.sh
+
+Permission meaning:
+7 = rwx
+6 = rw-
+5 = r-x
+4 = r--
+
+chown
+Change ownership
+Example:
+sudo chown user file.txt
+
+---
+
+========================================
+5. SEARCHING & FILTERING
+========================
+
+grep
+Search inside files
+Common flags:
+-i    Case insensitive
+-w    Match whole word
+-n    Show line number
+-r    Recursive search
+-l    Show filenames only
+-c    Count matches
+-B n  Show n lines before match
+Examples:
+grep "word" file.txt
+grep -r "error" .
+grep -n "main" file.c
+
+find
+Search files in directory
+Examples:
+find . -name "file.txt"
+find . -type f
+find . -size +100M
+
+locate
+Fast file search (database-based)
+Example:
+locate file.txt
+
+---
+
+========================================
+6. REDIRECTION & PIPES
+======================
+
+>
+
+Overwrite output to file
+Example:
+echo "Hello" > file.txt
+
+> >
+
+Append output to file
+Example:
+echo "New line" >> file.txt
+
+|
+Pipe output to another command
+Examples:
+ls | grep ".txt"
+cat file.txt | sort
+
+2>
+Redirect errors
+Example:
+command 2> error.log
+
+---
+
+========================================
+7. TEXT PROCESSING
+==================
+
+tr
+Translate characters
+Example:
+echo "hello" | tr a-z A-Z
+
+sort
+Sort lines
+Examples:
+sort file.txt
+sort -r file.txt
+
+diff
+Compare two files
+Example:
+diff file1.txt file2.txt
+
+---
+
+========================================
+8. DISK USAGE
+=============
+
+df
+Disk free space
+Example:
+df -h
+
+du
+Disk usage
+Examples:
+du -h file.txt
+du -sh folder
+
+---
+
+========================================
+9. SYSTEM & PROCESS
+===================
+
+sudo
+Run command as superuser
+Example:
+sudo apt update
+
+history
+Show command history
+Example:
+history
+
+alias
+Create command shortcut
+Example:
+alias ll="ls -la"
+
+jobs
+Show background jobs
+Example:
+jobs
+
+exit
+Exit terminal
+Example:
+exit
+
+---
+
+========================================
+10. NETWORKING
+==============
+
+ping
+Check connectivity
+Example:
+ping google.com
+
+wget
+Download file from internet
+Example:
+wget [https://example.com/file.zip](https://example.com/file.zip)
+
+---
+
+========================================
+11. PACKAGE MANAGEMENT
+======================
+
+Mac:
+brew install package_name
+
+Linux (Ubuntu):
+sudo apt install package_name
+
+---
+
+========================================
+IMPORTANT COMMANDS YOU SHOULD ALSO KNOW
+=======================================
+
+ps              Show running processes
+top             Live process monitor
+kill PID        Kill process
+ssh user@host   Connect to remote server
+scp file user@host:/path   Copy file to remote
+crontab -e      Edit cron jobs
+&&              Run next command if previous succeeds
+
+---
+
+MINI PRACTICE TASK
+
+1. mkdir phase0
+2. cd phase0
+3. touch file1.txt file2.txt
+4. echo "linux practice" > file1.txt
+5. grep "linux" file1.txt
+6. cat file1.txt | sort > result.txt
+7. chmod +x file1.txt
+
+---
+
+Now here’s the important part.
+
+If you cannot do 80% of these without looking at notes, you haven’t mastered them yet.
+
+Next step after this should be:
+Write a small bash script.
+
+If you’re ready, send next topic.
+
